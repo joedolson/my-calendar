@@ -9,7 +9,7 @@ Accessible Event Manager for WordPress
 * Donate link: https://www.joedolson.com/donate/
 * Tags: calendar, event management, events
 * Requires at least: 6.5
-* Tested up to: 7.1
+* Tested up to: 7.2
 * Requires PHP: 7.4
 * Stable tag: `3.8.15`
 * License: GPLv2.
