@@ -1037,6 +1037,7 @@ function mc_edit_panel( $html, $event, $type, $time, $date ) {
 			$edit_group = add_query_arg( 'date', $mc_id, $edit_url );
 			$del_group  = add_query_arg( 'date', $mc_id, $delete_url );
 			$mcnonce    = wp_create_nonce( 'mcnonce' );
+			$del_group  = add_query_arg( '_mcnonce', $mcnonce, $del_group );
 			$delete_url = add_query_arg( '_mcnonce', $mcnonce, $delete_url );
 
 		} else {
