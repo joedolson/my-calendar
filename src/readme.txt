@@ -6,7 +6,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 Text domain: my-calendar
-Stable tag: 3.8.15
+Stable tag: 3.8.16
 License: GPL-2.0+
 
 Accessible WordPress event calendar plugin. Manage single or recurring events, event venues, and display your calendar anywhere on your site.
@@ -112,6 +112,12 @@ Translating my plugins is always appreciated. Visit <a href="https://translate.w
 4. Visit My Calendar -> Help for assistance with shortcode options or widget configuration.
 
 == Changelog ==
+
+= 3.8.16 =
+
+* Bug fix: Restore legacy `wp_kses()` parsing when modifying legacy templates.
+* Bug fix: Missing nonce on front-end delete link for individual dates.
+* Security: Authenticated blind SSRF via event_image. Props @arpitjain099.
 
 = 3.8.15 =
 
