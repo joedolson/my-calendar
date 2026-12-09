@@ -79,7 +79,9 @@ function mc_draw_template( $data, $template, $type = 'list', $event = false ) {
 		}
 	}
 	$original = $template;
+	add_filter( 'wp_kses_force_legacy_parser', '__return_true' );
 	$template = wp_kses_post( wp_unslash( $template ) );
+	remove_filter( 'wp_kses_force_legacy_parser', '__return_true' );
 	$template = mc_kses_replacement( $template, $original );
 	// If there are no brace characters, there is nothing to replace.
 	if ( strpos( $template, '{' ) === false ) {

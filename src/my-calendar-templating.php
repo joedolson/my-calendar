@@ -33,7 +33,9 @@ function mc_templates_do_edit() {
 					wp_safe_redirect( admin_url( 'admin.php?page=my-calendar-design&action=duplicate#my-calendar-templates' ) );
 				} elseif ( mc_is_core_template( $key ) && isset( $_POST['mc_template'] ) ) {
 					// Curly braces are not allowed in style attributes, so replace plain color template tags with invalid color before sanitizing.
+					add_filter( 'wp_kses_force_legacy_parser', '__return_true' );
 					$template = ( ! empty( $_POST['mc_template'] ) ) ? wp_kses_post( wp_unslash( str_replace( array( '{color}', '{inverse}' ), array( '#fff1a', '#000a1' ), $_POST['mc_template'] ) ) ) : '';
+					remove_filter( 'wp_kses_force_legacy_parser', '__return_true' );
 					$template = mc_kses_replacement( $template, $_POST['mc_template'] );
 					// Restore template tag after sanitizing.
 					$template = str_replace( array( '#fff1a', '#000a1' ), array( '{color}', '{inverse}' ), $template );
