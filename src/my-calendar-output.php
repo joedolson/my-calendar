@@ -810,7 +810,7 @@ function mc_get_event_image( $event, $data, $size = '' ) {
 		if ( _mc_is_url( $event->event_image ) ) {
 			$check = absint( get_post_meta( $event->event_post, '_mc_remote_image_check', true ) );
 			if ( ( $check && ( time() - $check ) > MONTH_IN_SECONDS ) || ! $check ) {
-				$remote = wp_remote_get( $event->event_image );
+				$remote = wp_safe_remote_get( $event->event_image );
 				if ( ! is_wp_error( $remote ) ) {
 					$header = wp_remote_retrieve_response_code( $remote );
 					// For any potentially successful header, record as found.
