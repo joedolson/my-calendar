@@ -626,7 +626,7 @@ function mc_get_event_status_limit() {
  */
 function mc_admin_event_search( $context = '' ) {
 	$search_text = ( isset( $_REQUEST['mcs'] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST['mcs'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$args        = map_deep( $_GET, 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$args        = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( isset( $args['mcs'] ) ) {
 		unset( $args['mcs'] );
 	}
@@ -812,7 +812,7 @@ function mc_list_events() {
 		</nav>
 		<?php
 		if ( ! empty( $events ) ) {
-			$get = map_deep( $_GET, 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$get = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			?>
 			<form action="<?php echo esc_url( add_query_arg( $get, admin_url( 'admin.php' ) ) ); ?>" method="post">
 				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'my-calendar-nonce' ) ); ?>" />
