@@ -156,7 +156,7 @@ function my_calendar_manage_categories() {
 		// Post actions.
 		if ( ! empty( $_POST ) ) {
 			if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
-				$post = map_deep( $_POST, 'sanitize_text_field' );
+				$post = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
 				// Add new category.
 				if ( isset( $post['mode'] ) && 'add' === $post['mode'] ) {
 					$cat_id = mc_create_category( $post );
@@ -1074,7 +1074,7 @@ function mc_save_profile() {
 		$edit_id = ( isset( $_POST['user_id'] ) ) ? (int) $_POST['user_id'] : $user_ID;
 		if ( current_user_can( 'manage_options' ) ) {
 			if ( isset( $_POST['mc_user_permissions'] ) ) {
-				$mc_user_permission = map_deep( $_POST['mc_user_permissions'], 'sanitize_text_field' );
+				$mc_user_permission = map_deep( wp_unslash( $_POST['mc_user_permissions'] ), 'sanitize_text_field' );
 				update_user_meta( $edit_id, 'mc_user_permissions', $mc_user_permission );
 			} else {
 				delete_user_meta( $edit_id, 'mc_user_permissions' );

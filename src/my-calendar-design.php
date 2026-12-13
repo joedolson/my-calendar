@@ -86,7 +86,7 @@ function my_calendar_design() {
 										if ( ! empty( $_POST ) && isset( $_POST['mc_list_template'] ) ) {
 											if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
 												// Custom sanitizing.
-												$post = map_deep( $_POST, 'sanitize_textarea_field' );
+												$post = map_deep( wp_unslash( $_POST ), 'sanitize_textarea_field' );
 												if ( isset( $post['mc_list_template'] ) ) {
 													if ( ! mc_update_design_settings( array( 'list_template' => $post['mc_list_template'] ) ) ) {
 														wp_die( esc_html__( 'The list template could not be saved.', 'my-calendar' ) );

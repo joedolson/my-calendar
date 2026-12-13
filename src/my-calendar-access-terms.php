@@ -52,7 +52,7 @@ function my_calendar_manage_access_terms() {
 		$cur_cat        = false;
 		// We do some checking to see what we're doing.
 		if ( ! empty( $_POST ) && isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
-			$post = map_deep( $_POST, 'sanitize_text_field' );
+			$post = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
 			// Handle adding a new access term.
 			if ( isset( $post['mode'] ) && 'add' === $post['mode'] ) {
 				$term_id = mc_create_access_term( $post, $taxonomy );

@@ -344,7 +344,7 @@ function my_calendar_ical() {
 		'site'     => $site,
 	);
 
-	$get = map_deep( $_GET, 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$get = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	/**
 	 * Filter calendar arguments for iCal output.
 	 *

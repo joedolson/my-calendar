@@ -41,7 +41,7 @@ function my_calendar_group_edit() {
 						foreach ( $_POST['apply'] as $event_id ) {
 							$event_id = absint( $event_id );
 							if ( mc_can_edit_event( $event_id ) ) {
-								$post      = map_deep( $_POST, 'wp_kses_post' );
+								$post      = map_deep( wp_unslash( $_POST ), 'wp_kses_post' );
 								$mc_output = mc_check_group_data( $action, $post );
 								$response  = my_calendar_save_group( $action, $mc_output, $event_id, $post );
 								echo wp_kses_post( $response );

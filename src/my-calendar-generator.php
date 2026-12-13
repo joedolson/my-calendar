@@ -55,7 +55,7 @@ function mc_generate( $format = 'shortcode' ) {
 						return;
 				}
 				$keys = array( 'navigation', 'category', 'ltype', 'lvalue', 'search', 'format', 'time', 'year', 'month', 'day', 'months', 'above', 'below', 'author', 'host', 'order', 'from', 'to', 'type', 'skip', 'after', 'before', 'preset_template', 'template', 'fallback', 'show_recurring', 'weekends' );
-				$post = map_deep( $_POST, 'sanitize_text_field' );
+				$post = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
 				if ( ! isset( $post['weekends'] ) && 'main' === $type ) {
 					$post['weekends'] = 'false';
 				}

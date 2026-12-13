@@ -822,7 +822,7 @@ function my_calendar_settings() {
 	if ( ! empty( $_POST ) ) {
 		if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) && current_user_can( 'mc_edit_settings' ) ) {
 			// Custom sanitizing.
-			$post = map_deep( $_POST, 'sanitize_textarea_field' );
+			$post = map_deep( wp_unslash( $_POST ), 'sanitize_textarea_field' );
 			if ( isset( $post['mc_manage'] ) ) {
 				$before_permalinks = mc_get_option( 'use_permalinks' );
 				mc_update_management_settings( $post );

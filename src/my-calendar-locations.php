@@ -606,7 +606,7 @@ function my_calendar_add_locations() {
 	$cur_loc = false;
 	if ( ! empty( $_POST ) && ! isset( $_POST['mc_locations'] ) && ! isset( $_POST['mass_delete'] ) ) {
 		if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
-			$post = map_deep( $_POST, 'wp_kses_post' );
+			$post = map_deep( wp_unslash( $_POST ), 'wp_kses_post' );
 			// Add location mode.
 			if ( isset( $post['mode'] ) && 'add' === $post['mode'] ) {
 				delete_transient( 'mc_location_count' );

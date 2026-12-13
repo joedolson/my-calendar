@@ -75,7 +75,7 @@ function my_calendar_update_styles() {
 						$styles['list-presets'][ $key ] = $val;
 					}
 				}
-				foreach ( $_POST['style_vars'] as $key => $value ) {
+				foreach ( wp_unslash( $_POST['style_vars'] ) as $key => $value ) {
 					if ( 'text' === $key || 'sizing' === $key || 'list-presets' === $key ) {
 						foreach ( $value as $var => $text ) {
 							if ( '' !== trim( $text ) ) {
@@ -87,25 +87,25 @@ function my_calendar_update_styles() {
 					}
 				}
 				if ( isset( $_POST['delete_var'] ) ) {
-					$delete = map_deep( $_POST['delete_var'], 'sanitize_text_field' );
+					$delete = map_deep( wp_unslash( $_POST['delete_var'] ), 'sanitize_text_field' );
 					foreach ( $delete as $del ) {
 						unset( $styles[ $del ] );
 					}
 				}
 				if ( isset( $_POST['delete_var_text'] ) ) {
-					$delete = map_deep( $_POST['delete_var_text'], 'sanitize_text_field' );
+					$delete = map_deep( wp_unslash( $_POST['delete_var_text'] ), 'sanitize_text_field' );
 					foreach ( $delete as $del ) {
 						unset( $styles['text'][ $del ] );
 					}
 				}
 				if ( isset( $_POST['delete_var_sizing'] ) ) {
-					$delete = map_deep( $_POST['delete_var_sizing'], 'sanitize_text_field' );
+					$delete = map_deep( wp_unslash( $_POST['delete_var_sizing'] ), 'sanitize_text_field' );
 					foreach ( $delete as $del ) {
 						unset( $styles['sizing'][ $del ] );
 					}
 				}
 				if ( isset( $_POST['delete_var_list_presets'] ) ) {
-					$delete = map_deep( $_POST['delete_var_list_presets'], 'sanitize_text_field' );
+					$delete = map_deep( wp_unslash( $_POST['delete_var_list_presets'] ), 'sanitize_text_field' );
 					foreach ( $delete as $del ) {
 						unset( $styles['list-presets'][ $del ] );
 					}

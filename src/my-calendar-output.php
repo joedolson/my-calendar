@@ -1619,7 +1619,7 @@ function mc_calendar_params( $args ) {
 		$get = array();
 	} else {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$get = map_deep( $_GET, 'sanitize_text_field' );
+		$get = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' );
 	}
 	$format    = isset( $args['format'] ) ? $args['format'] : 'calendar';
 	$category  = isset( $args['category'] ) ? $args['category'] : '';

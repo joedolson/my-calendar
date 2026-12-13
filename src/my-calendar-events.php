@@ -168,7 +168,7 @@ function mc_ts( $test = false ) {
  */
 function my_calendar_get_events( $args ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$get      = map_deep( $_GET, 'sanitize_text_field' );
+	$get      = map_deep( wp_unslash( $_GET ), 'sanitize_text_field' );
 	$from     = isset( $args['from'] ) ? $args['from'] : '';
 	$to       = isset( $args['to'] ) ? $args['to'] : '';
 	$category = isset( $args['category'] ) ? $args['category'] : 'all';

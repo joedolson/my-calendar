@@ -117,7 +117,7 @@ function mc_clean_duplicate_locations() {
 	// Mass delete locations.
 	if ( ! empty( $_POST['mass_edit'] ) && isset( $_POST['mass_replace'] ) ) {
 		if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
-			$post      = map_deep( $_POST, 'sanitize_text_field' );
+			$post      = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
 			$locations = $post['mass_edit'];
 			$replace   = absint( $post['mass_replace_id'] );
 			$location  = mc_get_location( $replace );
@@ -187,7 +187,7 @@ function mc_mass_delete_locations() {
 	// Mass delete locations.
 	if ( ! empty( $_POST['mass_edit'] ) && isset( $_POST['mass_delete'] ) ) {
 		if ( isset( $_REQUEST['_wpnonce'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'my-calendar-nonce' ) ) {
-			$post      = map_deep( $_POST, 'sanitize_text_field' );
+			$post      = map_deep( wp_unslash( $_POST ), 'sanitize_text_field' );
 			$locations = $post['mass_edit'];
 			$i         = 0;
 			$total     = 0;
