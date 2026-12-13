@@ -513,7 +513,7 @@ function mc_admin_save() {
 	}
 	if ( ! empty( $_POST ) ) {
 		if ( isset( $_POST['event_action'] ) && isset( $_POST['event_nonce_name'] ) && wp_verify_nonce( $_POST['event_nonce_name'], 'event_nonce' ) ) {
-			$post   = map_deep( $_POST, 'mc_kses_post' );
+			$post   = map_deep( wp_unslash( $_POST ), 'mc_kses_post' );
 			$action = ( isset( $_GET['mode'] ) ) ? sanitize_text_field( $_GET['mode'] ) : $action;
 			global $mc_output;
 
