@@ -198,7 +198,7 @@ function mc_generate_calendar_nav( $params, $cat, $start_of_week, $show_months, 
 		'locations',
 		'id' => $id . '-locations',
 	);
-	$locations = ( in_array( 'locations', $used, true ) ) ? mc_filters( $loc_args, mc_get_current_url(), 'id' ) : '';
+	$locations = ( in_array( 'locations', $used, true ) ) ? mc_filters( $loc_args, mc_get_current_url(), 'name' ) : '';
 
 	// Set up access filter.
 	$acc_args = array(
