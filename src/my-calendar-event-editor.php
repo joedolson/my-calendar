@@ -3966,6 +3966,8 @@ function mc_clear_all_transients() {
 	// Unqualified transients.
 	delete_transient( 'mc_generated_category_styles' );
 	delete_transient( 'mc_get_date_bounds' );
+	delete_transient( 'mc_icon_list' );
+	delete_transient( 'mc_svg_list' );
 	// Category transients.
 	$categories = mc_get_all_categories();
 	foreach ( $categories as $category ) {
