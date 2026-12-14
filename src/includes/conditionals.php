@@ -47,9 +47,14 @@ function mc_is_all_day( $event ) {
 /**
  * Check whether using custom or stock icons.
  *
+ * @param string $icon Icon filename. Pass icon filename to check if it's in the default icon set.
+ *
  * @return boolean
  */
-function mc_is_custom_icon() {
+function mc_is_custom_icon( $icon = '' ) {
+	if ( $icon && in_array( $icon, mc_get_core_icon_index(), true ) ) {
+		return false;
+	}
 	$on   = get_transient( 'mc_custom_icons' );
 	$dir  = trailingslashit( dirname( __DIR__, 1 ) );
 	$base = trailingslashit( basename( $dir ) );

@@ -1423,7 +1423,7 @@ function mc_categories_html( $results, $primary, $output = 'html' ) {
 }
 
 /**
- * Get category icon by filename.
+ * Get icon by filename. See mc_category_icon for cases fetching a category icon.
  *
  * @param string $file File name or full SVG HTML string.
  * @param bool   $is_custom Querying a custom icon.
@@ -1536,7 +1536,8 @@ function mc_category_icon( $event_or_category ) {
 		}
 		if ( 'true' !== mc_get_option( 'hide_icons' ) ) {
 			if ( '' !== $event_or_category->category_icon ) {
-				if ( mc_is_custom_icon() ) {
+				if ( mc_is_custom_icon( $event_or_category->category_icon ) ) {
+					$custom = true;
 					if ( str_contains( $url, 'my-calendar/src' ) ) {
 						$path = str_replace( 'my-calendar/src', 'my-calendar-custom/icons', $url );
 					} else {
@@ -1544,18 +1545,23 @@ function mc_category_icon( $event_or_category ) {
 					}
 					$src = $path . $event_or_category->category_icon;
 				} else {
-					$image = get_option( 'mc_category_icon_' . $context . '_' . $id, '' );
-					$image = ( $image ) ? $image : mc_generate_category_icon( $event_or_category );
+					$custom = false;
+					$image  = get_option( 'mc_category_icon_' . $context . '_' . $id, '' );
+					$image  = ( $image ) ? $image : mc_generate_category_icon( $event_or_category );
 				}
 				$hex      = ( strpos( $color, '#' ) !== 0 ) ? '#' : '';
 				$hexcolor = $hex . $color;
 				$cat_name = __( 'Category', 'my-calendar' ) . ': ' . esc_attr( $event_or_category->category_name );
 				if ( ! $image ) {
 					if ( $src && false !== stripos( $src, '.svg' ) ) {
-						$image = get_option( 'mc_category_icon_' . $context . '_' . $id, '' );
-						// If there's a value, but it's not an svg, zero out.
-						if ( ( $image && 0 !== stripos( $image, '<svg' ) ) || '' === $image ) {
-							$image = mc_generate_category_icon( $event_or_category );
+						if ( $custom ) {
+							$image = mc_get_img( $event_or_category->category_icon, true );
+						} else {
+							$image = get_option( 'mc_category_icon_' . $context . '_' . $id, '' );
+							// If there's a value, but it's not an svg, zero out.
+							if ( ( $image && 0 !== stripos( $image, '<svg' ) ) || '' === $image ) {
+								$image = mc_generate_category_icon( $event_or_category );
+							}
 						}
 					} else {
 						// An image src has been passed.
