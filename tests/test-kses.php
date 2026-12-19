@@ -49,7 +49,11 @@ class Tests_My_Calendar_Kses extends WP_UnitTestCase {
 		$html = '<form method="post">Example<input name="search" /></form>';
 
 		$this->assertSame( 'Example', mc_kses_post( $html ) );
-		$this->assertSame( $html, wp_kses( $html, mc_kses_elements() ) );
+		if ( method_exists( $this, 'assertEqualHTML' ) ) {
+			$this->assertEqualHTML( $html, wp_kses( $html, mc_kses_elements() ) );
+		} else {
+			$this->assertSame( $html, wp_kses( $html, mc_kses_elements() ) );
+		}
 		$this->assertSame( 42, mc_kses_post( 42 ) );
 	}
 }
