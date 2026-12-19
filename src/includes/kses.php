@@ -239,7 +239,7 @@ function mc_allowed_tags( $tags, $context ) {
 }
 
 /**
- * Array of allowed elements for using KSES on forms.
+ * Extend the post KSES allowed elements for rendering forms and calendar markup.
  *
  * @return array
  */
@@ -257,39 +257,9 @@ function mc_kses_elements() {
 		'g'                => array(
 			'fill' => array(),
 		),
-		'title'            => array(
-			'id'    => array(),
-			'title' => array(),
-		),
 		'path'             => array(
 			'd'    => array(),
 			'fill' => array(),
-		),
-		'h2'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'h3'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'h4'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'h5'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'h6'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'label'            => array(
-			'for'             => array(),
-			'class'           => array(),
-			'id'              => array(),
-			'aria-labelledby' => array(),
 		),
 		'option'           => array(
 			'value'       => array(),
@@ -333,19 +303,9 @@ function mc_kses_elements() {
 			'data-action'      => array(),
 		),
 		'textarea'         => array(
-			'id'               => array(),
-			'class'            => array(),
-			'cols'             => array(),
-			'rows'             => array(),
-			'aria-describedby' => array(),
-			'aria-labelledby'  => array(),
-			'disabled'         => array(),
-			'required'         => array(),
-			'readonly'         => array(),
-			'name'             => array(),
-			'placeholder'      => array(),
-			'tabindex'         => array(),
-			'aria-hidden'      => array(),
+			'required'    => array(),
+			'placeholder' => array(),
+			'tabindex'    => array(),
 		),
 		'form'             => array(
 			'id'     => array(),
@@ -356,174 +316,24 @@ function mc_kses_elements() {
 			'role'   => array(),
 		),
 		'button'           => array(
-			'name'                    => array(),
-			'disabled'                => array(),
-			'aria-disabled'           => array(),
-			'type'                    => array(),
-			'class'                   => array(),
-			'aria-expanded'           => array(),
-			'aria-describedby'        => array(),
-			'role'                    => array(),
-			'aria-selected'           => array(),
-			'aria-controls'           => array(),
-			'aria-haspopup'           => array(),
-			'data-type'               => array(),
-			'aria-pressed'            => array(),
-			'id'                      => array(),
-			'data-action'             => array(),
-			'data-context'            => array(),
-			'data-model'              => array(),
-			'data-event'              => array(),
-			'data-modal-content-id'   => array(),
-			'data-modal-prefix-class' => array(),
-			'data-modal-close-text'   => array(),
-			'data-modal-title'        => array(),
-			'data-begin'              => array(),
-			'data-end'                => array(),
-			'data-value'              => array(),
-			'data-href'               => array(),
-			'data-key'                => array(),
-			'value'                   => array(),
-			'data-clipboard-target'   => array(),
-		),
-		'ul'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'fieldset'         => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'legend'           => array(
-			'class' => array(),
-			'id'    => array(),
-		),
-		'li'               => array(
-			'class' => array(),
-		),
-		'span'             => array(
-			'id'          => array(),
-			'class'       => array(),
-			'aria-live'   => array(),
-			'aria-hidden' => array(),
-			'style'       => array(),
-			'lang'        => array(),
-			'title'       => array(),
-		),
-		'em'               => array(
-			'id'          => array(),
-			'class'       => array(),
-			'aria-hidden' => array(),
-		),
-		'i'                => array(
-			'id'          => array(),
-			'class'       => array(),
-			'aria-live'   => array(),
-			'aria-hidden' => array(),
-		),
-		'strong'           => array(
-			'id'          => array(),
-			'class'       => array(),
-			'aria-hidden' => array(),
-		),
-		'b'                => array(
-			'id'    => array(),
-			'class' => array(),
-		),
-		'abbr'             => array(
-			'title'       => array(),
-			'aria-hidden' => array(),
-		),
-		'hr'               => array(
-			'class' => array(),
-		),
-		'p'                => array(
-			'class' => array(),
+			'aria-disabled' => array(),
+			'aria-selected' => array(),
+			'aria-haspopup' => array(),
+			'aria-pressed'  => array(),
 		),
 		'div'              => array(
-			'class'           => array(),
-			'aria-live'       => array(),
-			'id'              => array(),
-			'role'            => array(),
-			'data-default'    => array(),
-			'aria-labelledby' => array(),
-			'style'           => array(),
-			'lang'            => array(),
-			'aria-label'      => array(),
-			'tabindex'        => array(),
-			'data-maptype'    => array(),
-			'data-title'      => array(),
-			'data-address'    => array(),
-			'data-icon'       => array(),
-			'data-lat'        => array(),
-			'data-lng'        => array(),
+			'tabindex' => array(),
 		),
 		'img'              => array(
-			'class'    => true,
-			'src'      => true,
-			'alt'      => true,
-			'width'    => true,
-			'height'   => true,
-			'id'       => true,
-			'longdesc' => true,
 			'tabindex' => true,
-			'loading'  => true,
 			'srcset'   => true,
 			'sizes'    => true,
 		),
-		'br'               => array(),
-		'table'            => array(
-			'class'           => array(),
-			'id'              => array(),
-			'aria-labelledby' => array(),
-		),
-		'caption'          => array(),
-		'thead'            => array(),
-		'tfoot'            => array(),
-		'tbody'            => array(),
-		'tr'               => array(
-			'class' => array(),
-			'id'    => array(),
-		),
 		'th'               => array(
-			'scope'     => array(),
-			'class'     => array(),
-			'id'        => array(),
 			'aria-sort' => array(),
-
-		),
-		'td'               => array(
-			'class'        => array(),
-			'id'           => array(),
-			'aria-live'    => array(),
-			'aria-current' => array(),
 		),
 		'a'                => array(
-			'aria-label'       => array(),
-			'aria-labelledby'  => array(),
-			'aria-describedby' => array(),
-			'href'             => array(),
-			'class'            => array(),
-			'aria-current'     => array(),
-			'target'           => array(),
-			'aria-pressed'     => array(),
-			'data-title'       => array(),
-			'id'               => array(),
-			'rel'              => array(),
-		),
-		'section'          => array(
-			'id'    => array(),
-			'class' => array(),
-		),
-		'aside'            => array(
-			'id'    => array(),
-			'class' => array(),
-		),
-		'code'             => array(
-			'class' => array(),
-		),
-		'pre'              => array(
-			'class' => array(),
+			'aria-pressed' => array(),
 		),
 		'duet-date-picker' => array(
 			'identifier'        => array(),
@@ -546,20 +356,16 @@ function mc_kses_elements() {
 			'allow'           => array(),
 			'allowfullscreen' => array(),
 		),
-		'article'          => array(
-			'id'    => array(),
-			'class' => array(),
-		),
-		'header'           => array(
-			'id'    => array(),
-			'class' => array(),
-		),
-		'nav'              => array(
-			'id'         => array(),
-			'class'      => array(),
-			'aria-label' => array(),
-		),
 	);
 
-	return $elements;
+	$allowed = wp_kses_allowed_html( 'post' );
+	foreach ( $elements as $element => $attributes ) {
+		if ( isset( $allowed[ $element ] ) ) {
+			$allowed[ $element ] += $attributes;
+		} else {
+			$allowed[ $element ] = $attributes;
+		}
+	}
+
+	return $allowed;
 }
