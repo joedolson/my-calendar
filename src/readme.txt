@@ -6,7 +6,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 Text domain: my-calendar
-Stable tag: 3.8.17
+Stable tag: 3.8.18
 License: GPL-2.0+
 
 Accessible WordPress event calendar plugin. Manage single or recurring events, event venues, and display your calendar anywhere on your site.
@@ -112,6 +112,13 @@ Translating my plugins is always appreciated. Visit <a href="https://translate.w
 4. Visit My Calendar -> Help for assistance with shortcode options or widget configuration.
 
 == Changelog ==
+
+= 3.8.18 =
+
+* Bug fix: Location dropdown should fetch and sort by name, not by ID.
+* Bug fix: Clear Icon transient storage when transient caches are cleared.
+* Bug fix: Improve support for supporting both standard icons and custom icons.
+* Change: Modify custom KSES elements array to automatically inherit all core supported elements.
 
 = 3.8.17 =
 
